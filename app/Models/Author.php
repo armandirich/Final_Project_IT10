@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Models;
+
+use Database\Factories\AuthorFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Author extends Model
+{
+    /** @use HasFactory<AuthorFactory> */
+    use HasFactory;
+
+    protected $fillable = [
+        'name',
+        'nationality',
+        'birth_year',
+        'is_featured',
+        'biography',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'birth_year' => 'integer',
+            'is_featured' => 'boolean',
+        ];
+    }
+
+    public function books(): HasMany
+    {
+        return $this->hasMany(Book::class);
+    }
+}
